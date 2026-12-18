@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Free online password generator and word and character counter. Create strong passwords and count text instantly in your browser.">
+  <meta name="keywords" content="password generator, strong password, word counter, character counter, text counter, free online tools">
+  <meta property="og:title" content="ToolNest — Free Online Tools">
+  <meta property="og:description" content="Generate strong passwords and count words and characters instantly. Free, private, and easy to use.">
+  <meta property="og:type" content="website">
+  <title>ToolNest — Password Generator & Word Counter</title>
+  <link rel="canonical" href="https://west05193-cell.github.io/ToolNest/">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="ToolNest home"><span class="brand-mark">T</span> ToolNest</a>
+    <nav aria-label="Main navigation">
+      <a href="#password-tool">Password Generator</a>
+      <a href="#text-tool">Word Counter</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">SIMPLE · FREE · PRIVATE</span>
+      <h1>Everyday tools, <span>all in one nest.</span></h1>
+      <p>Generate secure passwords and count your words and characters in seconds. No sign-up, no uploads.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#password-tool">Generate a password</a>
+        <a class="button secondary" href="#text-tool">Count my text</a>
+      </div>
+    </section>
+
+    <section class="tools-grid" aria-label="Free online tools">
+      <article class="tool-card" id="password-tool">
+        <div class="tool-heading">
+          <div class="tool-icon purple" aria-hidden="true">⌘</div>
+          <div><span class="tool-kicker">SECURITY TOOL</span><h2>Password Generator</h2></div>
+        </div>
+        <p class="tool-description">Create a strong, random password with the options you choose.</p>
+
+        <label class="field-label" for="password-output">Your password</label>
+        <div class="password-output-wrap">
+          <input id="password-output" type="text" readonly autocomplete="off" spellcheck="false" aria-label="Generated password" placeholder="Your password will appear here">
+          <button class="icon-button" id="copy-password" type="button" aria-label="Copy password" title="Copy password">⧉</button>
+        </div>
+        <div class="strength-row"><span id="strength-label">Ready to generate</span><span class="strength-track"><span id="strength-fill"></span></span></div>
+
+        <div class="length-row">
+          <label class="field-label" for="password-length">Password length</label>
+          <output id="length-value" for="password-length">16</output>
+        </div>
+        <input id="password-length" class="range" type="range" min="8" max="64" value="16">
+
+        <div class="options-grid">
+          <label class="check-option"><input id="uppercase" type="checkbox" checked> <span>Uppercase (A–Z)</span></label>
+          <label class="check-option"><input id="lowercase" type="checkbox" checked> <span>Lowercase (a–z)</span></label>
+          <label class="check-option"><input id="numbers" type="checkbox" checked> <span>Numbers (0–9)</span></label>
+          <label class="check-option"><input id="symbols" type="checkbox" checked> <span>Symbols (!@#…)</span></label>
+          <label class="check-option wide"><input id="exclude-ambiguous" type="checkbox"> <span>Exclude ambiguous characters (i, l, 1, O, 0)</span></label>
+        </div>
+        <button class="button primary full" id="generate-password" type="button">↻ Generate password</button>
+        <p class="tool-note" id="password-feedback" aria-live="polite">Your password is generated locally and never sent anywhere.</p>
+      </article>
+
+      <article class="tool-card" id="text-tool">
+        <div class="tool-heading">
+          <div class="tool-icon teal" aria-hidden="true">¶</div>
+          <div><span class="tool-kicker">WRITING TOOL</span><h2>Word & Character Counter</h2></div>
+        </div>
+        <p class="tool-description">Paste or type your text to get an instant, detailed count.</p>
+        <label class="field-label" for="text-input">Your text</label>
+        <textarea id="text-input" placeholder="Start typing or paste your text here…" spellcheck="true"></textarea>
+        <div class="text-actions">
+          <span id="text-status" aria-live="polite">Live counting enabled</span>
+          <button class="text-button" id="clear-text" type="button">Clear text</button>
+        </div>
+        <div class="stats-grid" aria-live="polite">
+          <div class="stat-card featured"><span>Words</span><strong id="word-count">0</strong></div>
+          <div class="stat-card"><span>Characters</span><strong id="char-count">0</strong></div>
+          <div class="stat-card"><span>Without spaces</span><strong id="no-space-count">0</strong></div>
+          <div class="stat-card"><span>Sentences</span><strong id="sentence-count">0</strong></div>
+          <div class="stat-card"><span>Paragraphs</span><strong id="paragraph-count">0</strong></div>
+          <div class="stat-card"><span>Reading time</span><strong id="reading-time">0 min</strong></div>
+        </div>
+        <p class="tool-note">Counts update as you type. All text stays in your browser.</p>
+      </article>
+    </section>
+
+    <section class="privacy-banner">
+      <span class="privacy-icon" aria-hidden="true">✓</span>
+      <div><h2>Your privacy matters</h2><p>Both tools run right in your browser. Your passwords and text are not uploaded or stored by ToolNest.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">T</span> ToolNest</a><p>Free tools for everyday tasks.</p><span>© <span id="year"></span> ToolNest</span></footer>
+</body>
+</html>

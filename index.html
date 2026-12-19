@@ -15,11 +15,16 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div id="app-loader" class="app-loader" role="status" aria-live="polite">
+    <div class="loader-mark">T</div><div class="loader-spinner"></div>
+    <h1>ToolNest</h1><p>Preparing your tools…</p>
+  </div>
   <header class="site-header">
     <a class="brand" href="#" aria-label="ToolNest home"><span class="brand-mark">T</span> ToolNest</a>
     <nav aria-label="Main navigation">
       <a href="#password-tool">Password Generator</a>
       <a href="#text-tool">Word Counter</a>
+      <a href="#tracker">Tracker</a>
     </nav>
   </header>
 
@@ -88,6 +93,16 @@
         </div>
         <p class="tool-note">Counts update as you type. All text stays in your browser.</p>
       </article>
+    </section>
+
+    <section class="tracker-card" id="tracker" aria-labelledby="tracker-title">
+      <div class="tracker-heading"><div><span class="tool-kicker">YOUR ACTIVITY</span><h2 id="tracker-title">Tracker &amp; History</h2><p>Review your previous password generations and text counts on this device.</p></div><button class="text-button" id="clear-history" type="button">Clear history</button></div>
+      <div class="tracker-summary"><div class="tracker-stat"><span>Password generations</span><strong id="password-total">0</strong></div><div class="tracker-stat"><span>Text count snapshots</span><strong id="text-total">0</strong></div></div>
+      <div class="history-grid">
+        <div class="history-panel"><h3>Password activity</h3><p class="history-hint">Recent generated password lengths</p><div id="password-chart" class="history-chart"><p class="empty-history">No password history yet.</p></div><div id="password-history" class="history-list"></div></div>
+        <div class="history-panel"><h3>Text activity</h3><p class="history-hint">Recent word counts</p><div id="text-chart" class="history-chart"><p class="empty-history">No text history yet.</p></div><div id="text-history" class="history-list"></div></div>
+      </div>
+      <p class="tracker-note">History is saved only in this browser. Passwords themselves are never saved.</p>
     </section>
 
     <section class="privacy-banner">

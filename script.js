@@ -7,6 +7,9 @@
   const feedback = $("password-feedback");
   const strengthLabel = $("strength-label");
   const strengthFill = $("strength-fill");
+  const HISTORY_KEY = "toolnest-activity-v1";
+  let history = loadHistory();
+  let textSaveTimer;
 
   const groups = {
     uppercase: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
@@ -15,6 +18,45 @@
     symbols: "!@#$%^&*()-_=+[]{};:,.?/|~"
   };
   const ambiguous = new Set(["i", "l", "1", "I", "o", "O", "0"]);
+
+  function loadHistory() {
+    try { const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "{}"); return { passwords: Array.isArray(saved.passwords) ? saved.passwords : [], texts: Array.isArray(saved.texts) ? saved.texts : [] }; }
+    catch (_) { return { passwords: [], texts: [] }; }
+  }
+  function saveHistory() {
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); }
+    catch (_) { feedback.textContent = "Browser storage is full or unavailable; this session's tools still work."; }
+  }
+  function addHistory(type, entry) {
+    history[type].unshift(entry);
+    history[type] = history[type].slice(0, 50);
+    saveHistory();
+    renderHistory();
+  }
+  function renderChart(id, values, colorLabel) {
+    const node = $(id);
+    if (!values.length) { node.innerHTML = '<p class="empty-history">No activity recorded yet.</p>'; return; }
+    const max = Math.max(1, ...values);
+    node.innerHTML = values.slice(0, 12).reverse().map((v) => '<div class="chart-bar-wrap"><span class="chart-value">' + v + '</span><div class="chart-bar" style="height:' + Math.max(4, v / max * 75) + '%" title="' + colorLabel + ': ' + v + '"></div></div>').join("");
+  }
+  function renderList(id, entries, type) {
+    const node = $(id);
+    if (!entries.length) { node.innerHTML = ""; return; }
+    node.innerHTML = entries.slice(0, 8).map((entry) => {
+      const date = new Date(entry.at);
+      const stamp = Number.isNaN(date.getTime()) ? "" : date.toLocaleString();
+      const detail = type === "password" ? entry.length + " characters · " + entry.strength : entry.words + " words · " + entry.characters + " characters";
+      return '<div class="history-item"><span>' + detail + '</span><time>' + stamp + '</time></div>';
+    }).join("");
+  }
+  function renderHistory() {
+    $("password-total").textContent = history.passwords.length;
+    $("text-total").textContent = history.texts.length;
+    renderChart("password-chart", history.passwords.map(x => x.length), "Length");
+    renderChart("text-chart", history.texts.map(x => x.words), "Words");
+    renderList("password-history", history.passwords, "password");
+    renderList("text-history", history.texts, "text");
+  }
 
   function secureIndex(max) {
     if (!Number.isSafeInteger(max) || max < 1) throw new Error("Invalid random range.");
@@ -76,6 +118,7 @@
     passwordOutput.value = result.join("");
     updateStrength(length, all.length);
     feedback.textContent = "Generated securely on this device. Your password is not uploaded.";
+    addHistory("passwords", { at: new Date().toISOString(), length, strength: strengthLabel.textContent });
   }
 
   lengthInput.addEventListener("input", () => {
@@ -119,6 +162,18 @@
     $("reading-time").textContent = minutes + (minutes === 1 ? " min" : " min");
   }
   textInput.addEventListener("input", countText);
+  textInput.addEventListener("input", () => {
+    clearTimeout(textSaveTimer);
+    textSaveTimer = setTimeout(() => {
+      const value = textInput.value;
+      if (!value.trim()) return;
+      const words = (value.trim().match(/\\S+/gu) || []).length;
+      const characters = [...value].length;
+      const last = history.texts[0];
+      if (last && last.words === words && last.characters === characters) return;
+      addHistory("texts", { at: new Date().toISOString(), words, characters });
+    }, 900);
+  });
   $("clear-text").addEventListener("click", () => {
     textInput.value = "";
     countText();
@@ -126,7 +181,14 @@
     $("text-status").textContent = "Text cleared";
   });
   textInput.addEventListener("input", () => { $("text-status").textContent = "Live counting enabled"; });
+  $("clear-history").addEventListener("click", () => {
+    history = { passwords: [], texts: [] };
+    try { localStorage.removeItem(HISTORY_KEY); } catch (_) {}
+    renderHistory();
+  });
   $("year").textContent = new Date().getFullYear();
+  renderHistory();
+  window.addEventListener("load", () => setTimeout(() => $("app-loader").classList.add("hidden"), 350));
   generatePassword();
   countText();
 })();
